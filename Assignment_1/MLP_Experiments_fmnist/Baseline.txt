@@ -1,0 +1,70 @@
+=== EBaseline: ReLU + SGD ===
+Epoch 1/50
+860/860 - 3s - 4ms/step - accuracy: 0.7256 - loss: 0.8246 - val_accuracy: 0.7828 - val_loss: 0.6256
+Epoch 2/50
+860/860 - 3s - 4ms/step - accuracy: 0.8090 - loss: 0.5585 - val_accuracy: 0.8078 - val_loss: 0.5506
+Epoch 3/50
+860/860 - 3s - 3ms/step - accuracy: 0.8219 - loss: 0.5093 - val_accuracy: 0.8172 - val_loss: 0.5171
+Epoch 4/50
+860/860 - 3s - 3ms/step - accuracy: 0.8306 - loss: 0.4845 - val_accuracy: 0.8280 - val_loss: 0.4955
+Epoch 5/50
+860/860 - 3s - 3ms/step - accuracy: 0.8365 - loss: 0.4688 - val_accuracy: 0.8360 - val_loss: 0.4805
+Epoch 6/50
+860/860 - 3s - 3ms/step - accuracy: 0.8404 - loss: 0.4577 - val_accuracy: 0.8400 - val_loss: 0.4701
+Epoch 7/50
+860/860 - 3s - 3ms/step - accuracy: 0.8429 - loss: 0.4492 - val_accuracy: 0.8428 - val_loss: 0.4608
+Epoch 8/50
+860/860 - 3s - 3ms/step - accuracy: 0.8458 - loss: 0.4427 - val_accuracy: 0.8458 - val_loss: 0.4545
+Epoch 9/50
+860/860 - 3s - 3ms/step - accuracy: 0.8477 - loss: 0.4374 - val_accuracy: 0.8468 - val_loss: 0.4497
+Epoch 10/50
+860/860 - 3s - 3ms/step - accuracy: 0.8492 - loss: 0.4329 - val_accuracy: 0.8480 - val_loss: 0.4440
+Epoch 11/50
+860/860 - 3s - 3ms/step - accuracy: 0.8507 - loss: 0.4292 - val_accuracy: 0.8492 - val_loss: 0.4412
+Epoch 12/50
+860/860 - 3s - 3ms/step - accuracy: 0.8518 - loss: 0.4262 - val_accuracy: 0.8496 - val_loss: 0.4398
+Epoch 13/50
+860/860 - 3s - 4ms/step - accuracy: 0.8530 - loss: 0.4236 - val_accuracy: 0.8482 - val_loss: 0.4395
+Epoch 14/50
+860/860 - 3s - 3ms/step - accuracy: 0.8534 - loss: 0.4216 - val_accuracy: 0.8470 - val_loss: 0.4417
+Epoch 15/50
+860/860 - 3s - 3ms/step - accuracy: 0.8537 - loss: 0.4201 - val_accuracy: 0.8452 - val_loss: 0.4439
+Epoch 16/50
+860/860 - 3s - 3ms/step - accuracy: 0.8541 - loss: 0.4190 - val_accuracy: 0.8432 - val_loss: 0.4512
+Epoch 17/50
+860/860 - 3s - 3ms/step - accuracy: 0.8541 - loss: 0.4184 - val_accuracy: 0.8384 - val_loss: 0.4643
+Epoch 18/50
+860/860 - 3s - 3ms/step - accuracy: 0.8538 - loss: 0.4186 - val_accuracy: 0.8306 - val_loss: 0.4842
+Epoch 19/50
+860/860 - 3s - 3ms/step - accuracy: 0.8535 - loss: 0.4195 - val_accuracy: 0.8196 - val_loss: 0.5198
+Saved learning curves to learning_curves_Experiment_A.png
+Baseline Test accuracy: 0.8301
+             T-shirt/Top  Trouser  Pullover  Dress  Coat  Sandal  Shirt  Sneaker  Bag  Ankle boot
+T-shirt/Top          697        4        28     58     9       1    187        1   15           0
+Trouser                3      957         7     23     6       0      2        0    2           0
+Pullover               6        4       722     10   183       2     65        0    8           0
+Dress                 14       17        20    845    55       0     45        0    4           0
+Coat                   0        2        83     25   836       3     44        0    7           0
+Sandal                 0        0         0      1     0     901      0       58    5          35
+Shirt                 69        3       154     34   190       2    524        0   24           0
+Sneaker                0        0         0      0     0      31      0      926    0          43
+Bag                    0        1        13     10     8       2     16        6  943           1
+Ankle boot             0        0         0      0     0       9      0       40    1         950
+
+Classification report:
+               precision    recall  f1-score   support
+
+ T-shirt/Top       0.88      0.70      0.78      1000
+     Trouser       0.97      0.96      0.96      1000
+    Pullover       0.70      0.72      0.71      1000
+       Dress       0.84      0.84      0.84      1000
+        Coat       0.65      0.84      0.73      1000
+      Sandal       0.95      0.90      0.92      1000
+       Shirt       0.59      0.52      0.56      1000
+     Sneaker       0.90      0.93      0.91      1000
+         Bag       0.93      0.94      0.94      1000
+  Ankle boot       0.92      0.95      0.94      1000
+
+    accuracy                           0.83     10000
+   macro avg       0.83      0.83      0.83     10000
+weighted avg       0.83      0.83      0.83     10000

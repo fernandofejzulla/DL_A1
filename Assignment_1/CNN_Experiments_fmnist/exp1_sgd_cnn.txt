@@ -1,0 +1,39 @@
+Train (55000, 28, 28, 1) (55000,)
+Valid (5000, 28, 28, 1) (5000,)
+Test  (10000, 28, 28, 1) (10000,)
+Epoch 1/30
+860/860 - 5s - 6ms/step - accuracy: 0.7750 - loss: 0.6173 - val_accuracy: 0.8456 - val_loss: 0.4251
+Epoch 2/30
+860/860 - 4s - 5ms/step - accuracy: 0.8589 - loss: 0.4000 - val_accuracy: 0.8708 - val_loss: 0.3752
+Epoch 3/30
+860/860 - 4s - 5ms/step - accuracy: 0.8635 - loss: 0.3941 - val_accuracy: 0.8668 - val_loss: 0.4007
+Epoch 4/30
+860/860 - 4s - 5ms/step - accuracy: 0.8535 - loss: 0.5122 - val_accuracy: 0.8252 - val_loss: 0.6295
+Epoch 5/30
+860/860 - 4s - 5ms/step - accuracy: 0.8287 - loss: 1.2741 - val_accuracy: 0.8046 - val_loss: 2.7222
+Epoch 6/30
+860/860 - 4s - 5ms/step - accuracy: 0.7993 - loss: 7.1322 - val_accuracy: 0.7898 - val_loss: 14.9516
+Epoch 7/30
+860/860 - 4s - 5ms/step - accuracy: 0.5716 - loss: 170.7229 - val_accuracy: 0.1112 - val_loss: 23.3184
+Epoch 8/30
+860/860 - 4s - 5ms/step - accuracy: 0.1001 - loss: 16.4160 - val_accuracy: 0.1112 - val_loss: 13.3213
+Saved learning curves to learning_curves_CNN_Exp1_SGD.png
+[CNN Baseline] Test accuracy: 0.8601
+
+Classification report:
+               precision    recall  f1-score   support
+
+ T-shirt/top       0.81      0.83      0.82      1000
+     Trouser       0.97      0.97      0.97      1000
+    Pullover       0.65      0.90      0.76      1000
+       Dress       0.84      0.90      0.87      1000
+        Coat       0.81      0.70      0.75      1000
+      Sandal       0.99      0.92      0.95      1000
+       Shirt       0.78      0.50      0.61      1000
+     Sneaker       0.89      0.97      0.93      1000
+         Bag       0.96      0.96      0.96      1000
+  Ankle boot       0.95      0.94      0.95      1000
+
+    accuracy                           0.86     10000
+   macro avg       0.87      0.86      0.86     10000
+weighted avg       0.87      0.86      0.86     10000

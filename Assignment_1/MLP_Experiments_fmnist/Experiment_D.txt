@@ -1,0 +1,50 @@
+Train (55000, 28, 28) (55000,)
+Valid (5000, 28, 28) (5000,)
+Test  (10000, 28, 28) (10000,)
+
+=== EXPERIMENT D: ReLU + Adam(0.001) + L2(1e-4), 300-100 ===
+Epoch 1/30
+860/860 - 6s - 7ms/step - accuracy: 0.7906 - loss: 0.6605 - val_accuracy: 0.8350 - val_loss: 0.5857
+Epoch 2/30
+860/860 - 5s - 6ms/step - accuracy: 0.7802 - loss: 0.9798 - val_accuracy: 0.8058 - val_loss: 1.2588
+Epoch 3/30
+860/860 - 5s - 6ms/step - accuracy: 0.7602 - loss: 1.9254 - val_accuracy: 0.7960 - val_loss: 1.8800
+Epoch 4/30
+860/860 - 5s - 6ms/step - accuracy: 0.7457 - loss: 3.6324 - val_accuracy: 0.7900 - val_loss: 4.3940
+Epoch 5/30
+860/860 - 5s - 6ms/step - accuracy: 0.7436 - loss: 5.3880 - val_accuracy: 0.6922 - val_loss: 8.6690
+Epoch 6/30
+860/860 - 5s - 6ms/step - accuracy: 0.7353 - loss: 8.0094 - val_accuracy: 0.7340 - val_loss: 11.2629
+Epoch 7/30
+860/860 - 5s - 6ms/step - accuracy: 0.7355 - loss: 10.8163 - val_accuracy: 0.7526 - val_loss: 13.9672
+Saved learning curves to learning_curves_Experiment_D.png
+[D] best val_acc=0.8350 | test_acc=0.8188
+             T-shirt/Top  Trouser  Pullover  Dress  Coat  Sandal  Shirt  Sneaker  Bag  Ankle boot
+T-shirt/Top          804        2        50     44     5       0     64        0   30           1
+Trouser               13      918        13     45     7       0      1        0    3           0
+Pullover              10        2       784     11   103       1     72        0   17           0
+Dress                 34        3        32    864    32       1     23        0   11           0
+Coat                   0        0       182     39   655       0    111        0   13           0
+Sandal                 0        0         0      1     0     850      0       91   11          47
+Shirt                183        1       164     33    80       0    492        0   47           0
+Sneaker                0        0         0      0     0      15      0      967    1          17
+Bag                    1        1        10     11     2       3      5        7  960           0
+Ankle boot             0        0         0      0     0      10      0       94    2         894
+
+Classification report:
+               precision    recall  f1-score   support
+
+ T-shirt/Top       0.77      0.80      0.79      1000
+     Trouser       0.99      0.92      0.95      1000
+    Pullover       0.63      0.78      0.70      1000
+       Dress       0.82      0.86      0.84      1000
+        Coat       0.74      0.66      0.70      1000
+      Sandal       0.97      0.85      0.90      1000
+       Shirt       0.64      0.49      0.56      1000
+     Sneaker       0.83      0.97      0.90      1000
+         Bag       0.88      0.96      0.92      1000
+  Ankle boot       0.93      0.89      0.91      1000
+
+    accuracy                           0.82     10000
+   macro avg       0.82      0.82      0.82     10000
+weighted avg       0.82      0.82      0.82     10000

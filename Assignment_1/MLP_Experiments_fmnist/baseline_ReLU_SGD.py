@@ -1,0 +1,79 @@
+import os
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "1"  
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from tensorflow import keras
+from sklearn.metrics import confusion_matrix, classification_report
+
+tf.random.set_seed(42); np.random.seed(42)  
+
+# Loading Fashion MNIST
+fashion_mnist = tf.keras.datasets.fashion_mnist
+(x_train_full, y_train_full), (x_test, y_test) = fashion_mnist.load_data()
+
+# Normalize + split
+x_valid, x_train = x_train_full[:5000] / 255.0, x_train_full[5000:] / 255.0
+y_valid, y_train = y_train_full[:5000],      y_train_full[5000:]
+x_test = x_test / 255.0
+
+FMNIST_CLASS_NAMES = [
+    "T-shirt/Top", "Trouser", "Pullover", "Dress", "Coat",
+    "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"
+]
+
+print("Train", x_train.shape, y_train.shape)
+print("Valid", x_valid.shape, y_valid.shape)
+print("Test ", x_test.shape,  y_test.shape)
+
+def plot_history(history, for_script=True):
+    hist = pd.DataFrame(history.history)
+    ax = hist[["loss","val_loss","accuracy","val_accuracy"]].plot(figsize=(8,5), grid=True)
+    ax.set_xlabel("Epoch"); ax.set_ylabel("Value")
+    if for_script:
+        plt.savefig("learning_curves_Experiment_A.png", dpi=150, bbox_inches="tight")
+        plt.close()
+        print("Saved learning curves to learning_curves_Experiment_A.png")
+    else:
+        plt.show()
+
+print("\n=== Baseline: ReLU + SGD ===")
+
+# Baseline model 
+def build_baseline_mlp():
+    return keras.models.Sequential([
+        keras.layers.Flatten(input_shape=[28, 28]),
+        keras.layers.Dense(300, activation="relu"),
+        keras.layers.Dense(100, activation="relu"),
+        keras.layers.Dense(10, activation="softmax"),
+    ])
+
+baseline = build_baseline_mlp()
+baseline.compile(
+    loss="sparse_categorical_crossentropy",
+    optimizer=keras.optimizers.SGD(learning_rate=0.01),
+    metrics=["accuracy"]
+)
+
+ckpt = keras.callbacks.ModelCheckpoint("fmnist_mlp_best.keras", save_best_only=True)
+es   = keras.callbacks.EarlyStopping(patience=6, restore_best_weights=True)
+
+history = baseline.fit(
+    x_train, y_train,
+    epochs=50, batch_size=64,
+    validation_data=(x_valid, y_valid),
+    callbacks=[ckpt, es],
+    verbose=2
+)
+
+plot_history(history, for_script=True)
+
+test_loss, test_acc = baseline.evaluate(x_test, y_test, verbose=0)
+print(f"Baseline Test accuracy: {test_acc:.4f}")
+
+# Optional: confusion matrix for report (AI HELP) 
+y_pred = baseline.predict(x_test, verbose=0).argmax(axis=1)
+cm = confusion_matrix(y_test, y_pred)
+print(pd.DataFrame(cm, index=FMNIST_CLASS_NAMES, columns=FMNIST_CLASS_NAMES))
+print("\nClassification report:\n", classification_report(y_test, y_pred, target_names=FMNIST_CLASS_NAMES))
